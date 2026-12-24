@@ -1,11 +1,11 @@
-MovieRec: Graph-Based Movie Recommender
+**MovieRec: Graph-Based Movie Recommender**
 
 A full-stack movie recommendation app. Ratings are stored as a weighted user–movie bipartite graph, and a Java batch job walks that graph to find people with taste similar to yours, then predicts which unseen movies you will rate highly. A React front end lets you browse a catalog, rate movies, keep a watchlist, and see why each movie was recommended, including an interactive graph of the neighbours behind it.
 
 Built on the MovieLens small dataset (about 9,700 movies and 100,000 ratings from 610 users).
 
-1. Features
-Personalised recommendations computed from your ratings by user-based collaborative filtering on a bipartite graph
+**A. Features
+**Personalised recommendations computed from your ratings by user-based collaborative filtering on a bipartite graph
 Explainable results: a "Why this movie?" modal shows how many similar users backed the pick, their similarity scores, and the movies you have in common
 Neighbour graph visualiser: an interactive force-directed graph of you, your closest neighbours, shared movies, and recommended titles
 Cold-start fallback: new users (fewer than 8 ratings) see a globally top-rated list ranked by a Bayesian average
@@ -20,8 +20,8 @@ How the recommender works
 The recommendation engine lives in compute/ and is plain Java with no ML libraries.
 Every rating is an edge in a weighted bipartite graph G = (Users, Movies, Edges), where the edge weight is the star rating. It is stored in compressed adjacency arrays (CSR style) over dense integer indices, with one adjacency list from users to movies and one from movies to users. Each user's list is sorted by movie index, so two users can be compared with a single merge pass.
 
-2. Pipeline
-The recommender runs these steps for every user:
+**B. Pipeline
+**The recommender runs these steps for every user:
 
 1. **Find candidate neighbours.** Starting from the target user, we look at the movies they rated, then at the other users who rated those same movies (a 2-hop breadth-first search). Only users who share at least one movie with the target are considered. This is done in `CandidateFinder`.
 
@@ -39,5 +39,5 @@ The recommender runs these steps for every user:
 
 6. **Handle new users.** Users without enough ratings get a global top-rated list instead. It is ranked by a Bayesian average, (sum of ratings + w × global mean) / (count + w), so a movie with a single 5-star vote cannot beat a well-established favourite. This is done in `PopularMovies`.
 
-3. Architecture
-<img width="597" height="165" alt="image" src="https://github.com/user-attachments/assets/f5b17ea1-3ca6-4e70-ba6b-e56cca7e9bfd" />
+**C. Architecture
+**<img width="597" height="165" alt="image" src="https://github.com/user-attachments/assets/f5b17ea1-3ca6-4e70-ba6b-e56cca7e9bfd" />
